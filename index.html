@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Ferme Portable – Gestion de ferme gratuite : cheptel, parcelles, GNR</title>
+<meta name="description" content="Application gratuite pour gérer votre exploitation depuis le téléphone : cheptel, planning, parcellaire, GNR, effluents et équipe. Aucune installation, ouverture en un clic.">
+<link rel="canonical" href="https://mafermeportable.fr/">
+<meta name="theme-color" content="#1f4d2e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://mafermeportable.fr/">
+<meta property="og:title" content="Ma Ferme Portable – Gérez votre ferme depuis votre téléphone">
+<meta property="og:description" content="Cheptel, planning, parcelles, GNR, effluents, équipe. Gratuit, sans installation.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ma Ferme Portable","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":"fr","description":"Application gratuite de gestion d’exploitation agricole : cheptel, planning, parcellaire, GNR, effluents et équipe.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--field:#1f4d2e;--field2:#2f6b3f;--meadow:#e3ecdc;--paper:#f8faf5;--ink:#14221a;--mut:#5b6a5e;--line:#d5dfcc;--soil:#7a5230;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:var(--field)}
+:focus-visible{outline:3px solid var(--soil);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 20px "Bricolage Grotesque",system-ui,sans-serif;color:var(--field);text-decoration:none}
+.btn{display:inline-block;background:var(--field);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:12px}
+.btn:hover{background:var(--field2)}
+.btn.sm{padding:10px 18px;font-size:15px}
+.btn.alt{background:transparent;color:var(--field);border:2px solid var(--field)}
+.btn.alt:hover{background:var(--meadow)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:40px 0 72px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;color:var(--field)}
+.hero p.lead{font-size:20px;color:var(--ink);max-width:34ch;margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.free{margin-top:16px;color:var(--mut);font-size:15px}
+.phone{background:var(--field);border-radius:36px;padding:14px;max-width:320px;margin:0 auto;box-shadow:0 24px 48px rgba(20,34,26,.22)}
+.screen{background:var(--paper);border-radius:24px;padding:16px 14px 18px}
+.screen .hd{background:var(--field);color:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.screen .hd small{display:block;font-size:12px;opacity:.8}
+.screen .hd b{font:700 20px "Bricolage Grotesque",system-ui,sans-serif}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-weight:600;font-size:14px}
+.tiles span{display:flex;width:34px;height:34px;background:var(--meadow);border-radius:10px;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,40px);color:var(--field);margin-bottom:28px;max-width:20ch}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 48px}
+.feat h3{font-size:21px;margin-bottom:6px}
+.feat p{margin:0;color:var(--mut);max-width:44ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px;max-width:620px}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.steps b{display:flex;width:48px;height:48px;border-radius:50%;background:var(--field);color:#fff;align-items:center;justify-content:center;font:700 20px "Bricolage Grotesque",system-ui,sans-serif}
+.steps h3{font-size:20px;margin-bottom:4px}
+.steps p{margin:0;color:var(--mut)}
+.faq{max-width:680px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px}
+.faq p{margin:10px 0 0;color:var(--mut)}
+.contact{background:var(--field);color:#fff;border-radius:24px;padding:44px 32px;margin:0 0 64px}
+.contact h2{color:#fff;margin-bottom:12px}
+.contact p{margin:0 0 22px;max-width:46ch;color:#dbe8d6}
+.contact .btn{background:#fff;color:var(--field)}
+.contact .btn:hover{background:var(--meadow)}
+footer{padding:28px 0 40px;color:var(--mut);font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:36px;padding-bottom:48px}.feat{grid-template-columns:1fr}section{padding:48px 0}.contact{padding:32px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/">Ma Ferme Portable</a>
+    <a class="btn sm" href="https://fb54c9tg7r-ops.github.io/mafermeportable/">Ouvrir l’appli</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Gérez votre ferme depuis votre téléphone.</h1>
+      <p class="lead">Cheptel, planning, parcelles, GNR, effluents et équipe : tout au même endroit, pensé pour le quotidien d’un éleveur.</p>
+      <div class="cta">
+        <a class="btn" href="https://fb54c9tg7r-ops.github.io/mafermeportable/">Ouvrir l’appli</a>
+        <a class="btn alt" href="#fonctions">Voir les fonctions</a>
+      </div>
+      <p class="free">Gratuit. Sans installation. Fonctionne sur iPhone et Android.</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="hd"><small>Tableau de bord</small><b>Bonjour</b></div>
+        <div class="tiles">
+          <div><span>🐄</span>Cheptel</div>
+          <div><span>🗓️</span>Planning</div>
+          <div><span>🌾</span>Parcelles</div>
+          <div><span>⛽</span>GNR</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="fonctions">
+    <h2>Ce que vous pouvez faire</h2>
+    <div class="feat">
+      <div><h3>Suivre le cheptel</h3><p>Vaches, veaux et génisses, en mode laitier ou allaitant. Retrouvez chaque animal avec sa race, sa date de naissance et vos notes.</p></div>
+      <div><h3>Organiser le travail</h3><p>Un planning avec les urgences, les tâches à venir et les tâches qui reviennent chaque semaine ou chaque mois.</p></div>
+      <div><h3>Gérer l’équipe</h3><p>Astreintes et congés de vos salariés. Invitez-les par un simple lien pour qu’ils voient la même ferme que vous.</p></div>
+      <div><h3>Connaître ses parcelles</h3><p>Vos îlots et vos parcelles listés et classés, avec le type de culture.</p></div>
+      <div><h3>Tenir le GNR et les effluents</h3><p>Notez vos consommations et vos épandages au fil de l’eau, sans carnet à retrouver.</p></div>
+      <div><h3>Garder la main sur vos données</h3><p>Plusieurs fermes dans un même compte, et export de vos données quand vous le souhaitez.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prêt en trois étapes</h2>
+    <ol class="steps">
+      <li><b>1</b><div><h3>Créez votre compte</h3><p>Une adresse e-mail et un mot de passe suffisent.</p></div></li>
+      <li><b>2</b><div><h3>Ajoutez votre ferme</h3><p>Renseignez votre exploitation et votre cheptel à votre rythme.</p></div></li>
+      <li><b>3</b><div><h3>Mettez l’appli sur votre écran d’accueil</h3><p>Dans le menu de votre navigateur, choisissez « Ajouter à l’écran d’accueil » : elle s’ouvre ensuite comme une appli.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, Ma Ferme Portable est gratuite.</p></details>
+      <details><summary>Dois-je installer quelque chose ?</summary><p>Non. L’appli s’ouvre dans votre navigateur. Vous pouvez l’ajouter à l’écran d’accueil de votre téléphone pour la retrouver en un geste.</p></details>
+      <details><summary>Mes données sont-elles protégées ?</summary><p>Elles sont liées à votre compte et ne sont visibles que par vous et les personnes que vous invitez. Le détail est dans la <a href="https://fb54c9tg7r-ops.github.io/mafermeportable/#confidentialite">politique de confidentialité</a>.</p></details>
+      <details><summary>Je peux inviter mes salariés ?</summary><p>Oui, depuis l’appli, en leur envoyant un lien d’invitation.</p></details>
+    </div>
+  </section>
+
+  <div class="contact">
+    <h2>Une question, une idée ?</h2>
+    <p>Dites-nous ce qui vous manque. L’appli évolue avec les retours des éleveurs qui l’utilisent.</p>
+    <a class="btn" href="mailto:Mafermeportable@outlook.fr">Nous écrire</a>
+  </div>
+
+  <footer>
+    <span>© 2026 Ma Ferme Portable</span>
+    <a href="https://fb54c9tg7r-ops.github.io/mafermeportable/#confidentialite">Confidentialité</a>
+  </footer>
+</div>
+</body>
+</html>
