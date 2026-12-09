@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Ferme Portable – Gestion de ferme gratuite : cheptel, parcelles, GNR</title>
+<meta name="description" content="Application gratuite pour gérer votre exploitation depuis le téléphone : cheptel, planning, parcellaire et effluents, GNR et équipe. Aucune installation, ouverture en un clic.">
+<link rel="canonical" href="https://mafermeportable.fr/">
+<meta name="theme-color" content="#1f4d2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4d2e'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E🐄%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://mafermeportable.fr/">
+<meta property="og:title" content="Ma Ferme Portable – Gérez votre ferme depuis votre téléphone">
+<meta property="og:description" content="Cheptel, planning, parcelles et effluents, GNR, équipe. Gratuit, sans installation.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ma Ferme Portable","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":"fr","description":"Application gratuite de gestion d’exploitation agricole : cheptel, planning, parcellaire et effluents, GNR et équipe.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Est-ce vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, Ma Ferme Portable est gratuite."}},
+{"@type":"Question","name":"Dois-je installer quelque chose ?","acceptedAnswer":{"@type":"Answer","text":"Non. L’appli s’ouvre dans votre navigateur. Vous pouvez l’ajouter à l’écran d’accueil de votre téléphone pour la retrouver en un geste."}},
+{"@type":"Question","name":"Mes données sont-elles protégées ?","acceptedAnswer":{"@type":"Answer","text":"Elles sont liées à votre compte et ne sont visibles que par vous et les personnes que vous invitez."}},
+{"@type":"Question","name":"Je peux inviter mes salariés ?","acceptedAnswer":{"@type":"Answer","text":"Oui, depuis l’appli, en leur envoyant un lien d’invitation."}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+<style>
+:root{--bg:#f6f2e8;--card:#fffdf8;--forest:#1f4d2e;--forest2:#2f6b3f;--sage:#a8bfa0;--sagel:#e6eee1;--cream:#efe8d6;--ink:#1d2b20;--mut:#5f6c5c;--line:#e2dbc8;--soil:#7a5230;--red:#c0392b;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:var(--forest)}
+:focus-visible{outline:3px solid var(--soil);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* navigation */
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,242,232,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.on{border-bottom-color:var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Bricolage Grotesque",system-ui,sans-serif;color:var(--forest);text-decoration:none}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--forest);font-style:normal;font-size:18px}
+.btn{display:inline-block;background:var(--forest);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:14px;box-shadow:0 4px 12px rgba(31,77,46,.25);transition:background .15s,transform .15s}
+.btn:hover{background:var(--forest2)}
+.btn:active{transform:scale(.97)}
+.btn.sm{padding:10px 18px;font-size:15px;box-shadow:none}
+.btn.alt{background:transparent;color:var(--forest);border:2px solid var(--forest);box-shadow:none;padding:13px 24px}
+.btn.alt:hover{background:var(--sagel)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 84px}
+.hero h1{font-size:clamp(40px,6.2vw,68px);font-weight:800;color:var(--forest)}
+.hero .lead{font-size:20px;max-width:34ch;margin:24px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.free{margin:18px 0 0;color:var(--mut);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.free span::before{content:"✓";color:var(--forest2);font-weight:700;margin-right:6px}
+.stage{position:relative;display:grid;place-items:center;padding:12px 0}
+.stage::before{content:"";position:absolute;width:min(420px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--sagel),var(--cream) 70%)}
+.phone{position:relative;width:292px;background:var(--forest);border-radius:42px;padding:10px;box-shadow:0 30px 60px rgba(31,77,46,.3);transform:rotate(2deg)}
+.screen{position:relative;background:var(--bg);border-radius:33px;overflow:hidden;height:570px}
+.hd{display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,var(--forest),var(--forest2));color:#fff;padding:22px 16px 18px;border-radius:0 0 24px 24px;box-shadow:0 8px 18px rgba(31,77,46,.22);margin-bottom:12px}
+.lg{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;font-size:22px;flex:none}
+.hd small{display:block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8;font-weight:600}
+.hd b{display:block;font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin-top:2px}
+.sr{display:flex;gap:8px;align-items:center;margin:0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--mut);font-size:13px}
+.lb{margin:14px 16px 6px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.item{margin:0 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;animation:pop .5s .1s cubic-bezier(.2,.8,.3,1) both}
+.item small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.pill{background:#fdecea;color:#b3261e;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:104px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(40,50,30,.06);animation:pop .5s cubic-bezier(.2,.8,.3,1) both}
+.tile:nth-child(1){animation-delay:.2s}.tile:nth-child(2){animation-delay:.3s}.tile:nth-child(3){animation-delay:.4s}.tile:nth-child(4){animation-delay:.5s}
+.tile span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:19px}
+.c1{background:#dfeaee}.c2{background:#f6e3da}.c3{background:var(--sagel)}.c4{background:#fbecd0}
+.tile em{position:absolute;top:10px;right:10px;background:var(--forest);color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+.nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:7px 6px 10px;gap:2px}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:600;color:var(--mut);padding:5px 0;border-radius:12px}
+.nav div.on{background:var(--sagel);color:var(--forest)}
+.nav span{font-size:17px;line-height:1.2}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+
+/* liens de navigation */
+.links{display:flex;align-items:center;gap:6px}
+.links>a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
+.links>a:not(.btn):hover{background:var(--sagel)}
+.links .btn{margin-left:6px}
+
+/* notre histoire */
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.story h2{max-width:12ch}
+.story .txt p{margin:0 0 18px;max-width:58ch}
+
+/* témoignages */
+.tem{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tem .slot{background:var(--card);border:2px dashed var(--line);border-radius:24px;padding:26px 24px;min-height:150px;color:var(--mut)}
+.tem .slot b{font:700 18px "Bricolage Grotesque",system-ui,sans-serif;color:var(--forest)}
+.tem .slot p{margin:6px 0 0;font-size:16px}
+.tem-more{margin:28px 0 0}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4.2vw,44px);font-weight:800;color:var(--forest);margin-bottom:12px;max-width:18ch}
+.sub{color:var(--mut);margin:0 0 40px;max-width:52ch}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px}
+.feat>div{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--sagel);font-size:25px}
+.feat h3{font-size:21px;margin:2px 0 6px}
+.feat p{margin:0;color:var(--mut);max-width:42ch}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px 28px;box-shadow:0 2px 8px rgba(40,50,30,.05)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--forest);color:#fff;font:700 20px "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:18px}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{margin:0;color:var(--mut);font-size:16px}
+
+.faq{max-width:720px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;padding:20px 40px 20px 0;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:var(--sagel);color:var(--forest);display:grid;place-items:center;font-size:20px;line-height:1;transition:rotate .2s,background .2s}
+.faq details[open] summary::after{rotate:45deg;background:var(--sage)}
+.faq p{margin:0 0 20px;color:var(--mut);max-width:60ch}
+
+.contact{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--forest),var(--forest2));color:#fff;border-radius:32px;padding:56px 40px;margin:8px 0 72px;box-shadow:0 14px 30px rgba(31,77,46,.25)}
+.contact::after{content:"";position:absolute;right:-70px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07)}
+.contact h2{color:#fff;margin-bottom:14px;max-width:none}
+.contact p{margin:0 0 26px;max-width:46ch;color:#dbe8d6;position:relative}
+.contact .btn{position:relative;background:#fff;color:var(--forest);box-shadow:none}
+.contact .btn:hover{background:var(--sagel)}
+footer{padding:26px 0 44px;color:var(--mut);font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+
+@media(max-width:820px){
+.story{grid-template-columns:1fr;gap:20px}
+.tem{grid-template-columns:1fr}
+.links>a:not(.btn){display:none}
+.links .btn{margin-left:0}
+.hero{grid-template-columns:1fr;gap:28px;padding:20px 0 56px}
+.feat{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}
+section{padding:52px 0}
+.contact{padding:38px 24px;border-radius:26px}
+.phone{transform:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.item{animation:none}.btn,.faq summary::after{transition:none}}
+
+
+/* accroche + captures */
+.kicker{display:inline-block;margin:0 0 18px;padding:7px 16px;border-radius:999px;background:var(--sagel);color:var(--forest);font:700 15px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.02em}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.gal-tabs{display:flex;gap:8px;margin:0 0 26px;flex-wrap:wrap}
+.gal-tabs button{font:600 16px "Public Sans",system-ui,sans-serif;padding:11px 20px;border-radius:999px;border:2px solid var(--forest);background:transparent;color:var(--forest);cursor:pointer}
+.gal-tabs button[aria-selected=true]{background:var(--forest);color:#fff}
+.gal-wrap{position:relative}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+.gal[hidden]{display:none}
+.gal figure{flex:0 0 232px;margin:0;scroll-snap-align:start}
+.shot{background:var(--forest);border-radius:30px;padding:7px;box-shadow:0 14px 28px rgba(31,77,46,.2)}
+.shot img{display:block;width:100%;height:auto;border-radius:24px;background:var(--bg)}
+.gal figcaption{margin-top:14px;font-size:15px;color:var(--mut);line-height:1.45}
+.gal figcaption b{display:block;font:700 18px "Bricolage Grotesque",system-ui,sans-serif;color:var(--forest);margin-bottom:2px}
+.gal-nav{display:flex;gap:10px;margin-top:4px}
+.gal-nav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--sagel);color:var(--forest);font-size:22px;cursor:pointer}
+.gal-nav button:hover{background:var(--sage)}
+.apercu-cta{margin:30px 0 0}
+@media(max-width:820px){.gal figure{flex-basis:200px}.gal-nav{display:none}}
+
+/* menu déroulant */
+.dd{position:relative}
+.dd>button{font:inherit;font-weight:600;font-size:15px;background:none;border:0;color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.dd>button:hover,.dd>button[aria-expanded=true]{background:var(--sagel)}
+.dd>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s,translate .2s}
+.dd>button[aria-expanded=true]::after{rotate:225deg;translate:0 2px}
+.menu{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 30px rgba(31,77,46,.18);padding:8px}
+.menu.show{display:block}
+.menu a{display:block;padding:12px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.menu a small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.menu a:hover{background:var(--sagel)}
+
+/* panneaux dépliables */
+.js .panel{display:none}
+.js .panel.open{display:block}
+.panel{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:44px 36px;margin:0 0 56px;box-shadow:0 10px 26px rgba(40,50,30,.08)}
+.panel:focus{outline:none}
+.panel .x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:var(--sagel);color:var(--forest);font-size:26px;line-height:1;cursor:pointer}
+.panel .x:hover{background:var(--sage)}
+.panel .quote,.panel .slot{background:var(--bg)}
+.panel .sub{margin-bottom:28px}
+@media(max-width:820px){.panel{padding:34px 20px 28px;border-radius:24px}}
+@media(max-width:480px){.logo span{display:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="/"><i aria-hidden="true">🐄</i><span>Ma Ferme Portable</span></a>
+      <div class="links">
+        <a href="#apercu">Aperçu</a>
+        <a href="#fonctions">Fonctions</a>
+        <div class="dd" id="dd">
+          <button type="button" aria-expanded="false" aria-controls="menu">Découvrir</button>
+          <div class="menu" id="menu">
+            <a href="#histoire" data-open>Notre histoire<small>Pourquoi j’ai créé l’appli</small></a>
+            <a href="#temoignages" data-open>Témoignages<small>Les retours des éleveurs</small></a>
+          </div>
+        </div>
+        <a class="btn sm" href="https://fb54c9tg7r-ops.github.io/mafermeportable/">Ouvrir l’appli</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Votre ferme en deux clics</p>
+      <h1>Gérez votre ferme depuis votre téléphone.</h1>
+      <p class="lead">Cheptel, planning, parcelles et effluents, GNR et équipe : tout au même endroit, pensé pour le quotidien d’un éleveur.</p>
+      <div class="cta">
+        <a class="btn" href="https://fb54c9tg7r-ops.github.io/mafermeportable/">Ouvrir l’appli</a>
+        <a class="btn alt" href="#fonctions">Voir les fonctions</a>
+      </div>
+      <p class="free"><span>Gratuit</span><span>Sans installation</span><span>iPhone et Android</span></p>
+    </div>
+    <div class="stage">
+      <div class="phone">
+        <div class="screen"><img src="images/hero.webp" width="780" height="1688" alt="Tableau de bord de Ma Ferme Portable : alertes, tâches de la semaine et rubriques"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel" id="histoire" tabindex="-1" aria-labelledby="h-t">
+    <button class="x" type="button" aria-label="Fermer">×</button>
+    <div class="story">
+      <h2 id="h-t">Notre histoire</h2>
+      <div class="txt">
+        <p>Je suis salarié agricole sur une exploitation en polyculture élevage. J’avais besoin d’un moyen simple de noter mes effluents, pour ne pas les oublier d’une saison à l’autre. Je n’ai rien trouvé qui existait : alors j’en ai créé un.</p>
+        <p>Comme il s’est révélé pratique, je l’ai étendu au reste de l’exploitation : le cheptel, le GNR, le planning. Au fil de mon utilisation, je voyais ce qui manquait, et je l’ajoutais ou je l’améliorais.</p>
+        <p>Quand l’appli a été sur une bonne base, je l’ai ouverte à quelques amis qui ont chacun leur exploitation. Leurs retours m’ont permis de l’améliorer encore.</p>
+        <p>Elle continuera d’évoluer selon les besoins de chaque exploitation et l’usage de tous les jours, en restant simple et accessible.</p>
+        <p>Née sur une exploitation, améliorée avec des éleveurs.</p>
+        <p>Émilien</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="temoignages" tabindex="-1" aria-labelledby="t-t">
+    <button class="x" type="button" aria-label="Fermer">×</button>
+    <h2 id="t-t">Ils l’utilisent, ils en parlent</h2>
+    <p class="sub">Les premiers retours d’éleveurs arrivent bientôt ici.</p>
+    <div class="tem">
+      <div class="slot"><b>Votre avis ici</b><p>Un éleveur qui utilise l’appli au quotidien pourra raconter son expérience.</p></div>
+      <div class="slot"><b>Votre avis ici</b><p>Ce qui vous sert le plus, ce qui manque encore : tout nous aide.</p></div>
+      <div class="slot"><b>Votre avis ici</b><p>Chaque retour fait évoluer l’appli.</p></div>
+    </div>
+    <p class="tem-more"><a class="btn alt" href="mailto:Mafermeportable@outlook.fr?subject=Mon%20avis%20sur%20Ma%20Ferme%20Portable">Donner mon avis</a></p>
+  </section>
+
+  <section id="apercu">
+    <h2>L’appli en images</h2>
+    <p class="sub">De vraies captures d’écran, pour voir ce qui vous attend avant même de l’ouvrir. Choisissez votre type d’élevage.</p>
+    <div class="gal-tabs" role="tablist" aria-label="Type d’élevage">
+      <button type="button" role="tab" id="tab-l" aria-selected="true" aria-controls="gal-l">🥛 Vaches laitières</button>
+      <button type="button" role="tab" id="tab-a" aria-selected="false" aria-controls="gal-a">🐄 Vaches allaitantes</button>
+    </div>
+    <div class="gal-wrap">
+      <div class="gal" id="gal-l" role="tabpanel" aria-labelledby="tab-l" tabindex="0">
+        <figure><div class="shot"><img src="images/laitiere/01-accueil.webp" width="780" height="1688" loading="lazy" alt="Écran « Le tableau de bord » de l’appli Ma Ferme Portable"></div><figcaption><b>Le tableau de bord</b>Alertes, tâches du jour et rubriques d’un coup d’œil.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/06-mes-vaches.webp" width="780" height="1688" loading="lazy" alt="Écran « Mes vaches » de l’appli Ma Ferme Portable"></div><figcaption><b>Mes vaches</b>La répartition du troupeau et la liste de chaque animal.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/25-fiche-vache.webp" width="780" height="1688" loading="lazy" alt="Écran « Fiche vache » de l’appli Ma Ferme Portable"></div><figcaption><b>Fiche vache</b>Race, naissance, lot et notes pour chaque bête.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/21-ration-camembert.webp" width="780" height="1688" loading="lazy" alt="Écran « La ration » de l’appli Ma Ferme Portable"></div><figcaption><b>La ration</b>Les aliments distribués, en un graphique clair.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/09-parcelles.webp" width="780" height="1688" loading="lazy" alt="Écran « Les parcelles » de l’appli Ma Ferme Portable"></div><figcaption><b>Les parcelles</b>Surface totale, culture et îlots de la ferme.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/24-fiche-parcelle.webp" width="780" height="1688" loading="lazy" alt="Écran « Fiche parcelle » de l’appli Ma Ferme Portable"></div><figcaption><b>Fiche parcelle</b>Travaux de la campagne et historique des cultures.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/03-tas-fumier.webp" width="780" height="1688" loading="lazy" alt="Écran « Fumier et effluents » de l’appli Ma Ferme Portable"></div><figcaption><b>Fumier et effluents</b>Les tas à épandre, pour ne plus rien oublier.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/11-carburant-gnr.webp" width="780" height="1688" loading="lazy" alt="Écran « Le GNR » de l’appli Ma Ferme Portable"></div><figcaption><b>Le GNR</b>Niveau de cuve et consommation sur huit semaines.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/12-planning.webp" width="780" height="1688" loading="lazy" alt="Écran « Le planning » de l’appli Ma Ferme Portable"></div><figcaption><b>Le planning</b>Urgences, tâches à venir et tâches récurrentes.</figcaption></figure>
+        <figure><div class="shot"><img src="images/laitiere/27-salaries-calendrier.webp" width="780" height="1688" loading="lazy" alt="Écran « L’équipe » de l’appli Ma Ferme Portable"></div><figcaption><b>L’équipe</b>Astreintes et congés de vos salariés.</figcaption></figure>
+      </div>
+      <div class="gal" id="gal-a" role="tabpanel" aria-labelledby="tab-a" tabindex="0" hidden>
+        <figure><div class="shot"><img src="images/allaitante/01-accueil.webp" width="780" height="1688" loading="lazy" alt="Écran « Le tableau de bord » de l’appli Ma Ferme Portable"></div><figcaption><b>Le tableau de bord</b>Alertes, tâches du jour et rubriques d’un coup d’œil.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/05-mes-vaches.webp" width="780" height="1688" loading="lazy" alt="Écran « Mes vaches » de l’appli Ma Ferme Portable"></div><figcaption><b>Mes vaches</b>Vaches suivies, génisses, broutards : tout le troupeau.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/26-fiche-vache.webp" width="780" height="1688" loading="lazy" alt="Écran « Fiche vache » de l’appli Ma Ferme Portable"></div><figcaption><b>Fiche vache</b>Race, naissance, lot et notes pour chaque mère.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/06-reproduction.webp" width="780" height="1688" loading="lazy" alt="Écran « Reproduction » de l’appli Ma Ferme Portable"></div><figcaption><b>Reproduction</b>Saillies, inséminations et suivi de gestation.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/07-velage.webp" width="780" height="1688" loading="lazy" alt="Écran « Vêlage » de l’appli Ma Ferme Portable"></div><figcaption><b>Vêlage</b>Les prochains vêlages à surveiller.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/08-sevrage-pesees.webp" width="780" height="1688" loading="lazy" alt="Écran « Sevrage et pesées » de l’appli Ma Ferme Portable"></div><figcaption><b>Sevrage et pesées</b>Le poids de chaque veau, noté au fil de l’eau.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/09-ventes.webp" width="780" height="1688" loading="lazy" alt="Écran « Les ventes » de l’appli Ma Ferme Portable"></div><figcaption><b>Les ventes</b>Broutards et vaches de réforme, avec prix et acheteur.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/21-ration-camembert.webp" width="780" height="1688" loading="lazy" alt="Écran « La ration » de l’appli Ma Ferme Portable"></div><figcaption><b>La ration</b>Les aliments distribués, en un graphique clair.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/12-carburant-gnr.webp" width="780" height="1688" loading="lazy" alt="Écran « Le GNR » de l’appli Ma Ferme Portable"></div><figcaption><b>Le GNR</b>Niveau de cuve et consommation des engins.</figcaption></figure>
+        <figure><div class="shot"><img src="images/allaitante/13-planning.webp" width="780" height="1688" loading="lazy" alt="Écran « Le planning » de l’appli Ma Ferme Portable"></div><figcaption><b>Le planning</b>Urgences, tâches à venir et tâches récurrentes.</figcaption></figure>
+      </div>
+      <div class="gal-nav"><button type="button" id="gp" aria-label="Captures précédentes">‹</button><button type="button" id="gn" aria-label="Captures suivantes">›</button></div>
+    </div>
+    <p class="apercu-cta"><a class="btn" href="https://fb54c9tg7r-ops.github.io/mafermeportable/">Essayer maintenant</a></p>
+  </section>
+
+  <section id="fonctions">
+    <h2>Ce que vous pouvez faire</h2>
+    <p class="sub">Un outil simple, à sortir de la poche entre deux tâches.</p>
+    <div class="feat">
+      <div><span class="ic" aria-hidden="true">🐄</span><div><h3>Suivre le cheptel</h3><p>Vaches, veaux et génisses, en mode laitier ou allaitant. Retrouvez chaque animal avec sa race, sa date de naissance et vos notes.</p></div></div>
+      <div><span class="ic" aria-hidden="true">🗓️</span><div><h3>Organiser le travail</h3><p>Un planning avec les urgences, les tâches à venir et les tâches qui reviennent chaque semaine ou chaque mois.</p></div></div>
+      <div><span class="ic" aria-hidden="true">👥</span><div><h3>Gérer l’équipe</h3><p>Astreintes et congés de vos salariés. Invitez-les par un simple lien pour qu’ils voient la même ferme que vous.</p></div></div>
+      <div><span class="ic" aria-hidden="true">🌾</span><div><h3>Connaître ses parcelles et ses effluents</h3><p>Vos îlots et vos parcelles listés et classés, avec le type de culture. Notez vos épandages de fumier et de lisier au fil de l’eau, pour ne rien oublier d’une saison à l’autre.</p></div></div>
+      <div><span class="ic" aria-hidden="true">⛽</span><div><h3>Suivre le GNR</h3><p>Niveau de cuve, remplissages et consommation de vos engins, sans carnet à retrouver.</p></div></div>
+      <div><span class="ic" aria-hidden="true">🔐</span><div><h3>Garder la main sur vos données</h3><p>Plusieurs fermes dans un même compte, et export de vos données quand vous le souhaitez.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prêt en trois étapes</h2>
+    <p class="sub">Quelques minutes suffisent pour démarrer.</p>
+    <ol class="steps">
+      <li><h3>Créez votre compte</h3><p>Une adresse e-mail et un mot de passe suffisent.</p></li>
+      <li><h3>Ajoutez votre ferme</h3><p>Renseignez votre exploitation et votre cheptel à votre rythme.</p></li>
+      <li><h3>Mettez l’appli sur votre écran d’accueil</h3><p>Dans le menu de votre navigateur, choisissez « Ajouter à l’écran d’accueil » : elle s’ouvre ensuite comme une appli.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, Ma Ferme Portable est gratuite.</p></details>
+      <details><summary>Dois-je installer quelque chose ?</summary><p>Non. L’appli s’ouvre dans votre navigateur. Vous pouvez l’ajouter à l’écran d’accueil de votre téléphone pour la retrouver en un geste.</p></details>
+      <details><summary>Mes données sont-elles protégées ?</summary><p>Elles sont liées à votre compte et ne sont visibles que par vous et les personnes que vous invitez. Le détail est dans la <a href="https://fb54c9tg7r-ops.github.io/mafermeportable/#confidentialite">politique de confidentialité</a>.</p></details>
+      <details><summary>Je peux inviter mes salariés ?</summary><p>Oui, depuis l’appli, en leur envoyant un lien d’invitation.</p></details>
+    </div>
+  </section>
+
+  <div class="contact">
+    <h2>Une question, une idée ?</h2>
+    <p>Dites-nous ce qui vous manque. L’appli évolue avec les retours des éleveurs qui l’utilisent.</p>
+    <a class="btn" href="mailto:Mafermeportable@outlook.fr">Nous écrire</a>
+  </div>
+
+  <footer>
+    <span>© 2026 Ma Ferme Portable</span>
+    <span><a href="#histoire" data-open>Notre histoire</a> · <a href="#temoignages" data-open>Témoignages</a> · <a href="https://fb54c9tg7r-ops.github.io/mafermeportable/#confidentialite">Confidentialité</a></span>
+  </footer>
+</main>
+<script>
+(function(){var d=document,bar=d.getElementById('bar'),dd=d.getElementById('dd'),btn=dd.querySelector('button'),menu=d.getElementById('menu');
+function sc(){bar.classList.toggle('on',scrollY>8)}sc();addEventListener('scroll',sc,{passive:true});
+function tog(o){menu.classList.toggle('show',o);btn.setAttribute('aria-expanded',o)}
+btn.addEventListener('click',function(e){e.stopPropagation();tog(!menu.classList.contains('show'))});
+d.addEventListener('click',function(e){if(!dd.contains(e.target))tog(false)});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'){tog(false)}});
+function open(id){['histoire','temoignages'].forEach(function(k){d.getElementById(k).classList.toggle('open',k===id)});tog(false);var p=d.getElementById(id);p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});p.focus({preventScroll:true});try{history.replaceState(null,'','#'+id)}catch(e){}}
+d.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('href').slice(1))})});
+d.querySelectorAll('.x').forEach(function(b){b.addEventListener('click',function(){b.parentNode.classList.remove('open');try{history.replaceState(null,'',location.pathname)}catch(e){}})});
+if(/^#(histoire|temoignages)$/.test(location.hash))open(location.hash.slice(1));
+})();
+(function(){var d=document,tl=d.getElementById('tab-l'),ta=d.getElementById('tab-a'),gl=d.getElementById('gal-l'),ga=d.getElementById('gal-a');
+function show(l){tl.setAttribute('aria-selected',l);ta.setAttribute('aria-selected',!l);gl.hidden=!l;ga.hidden=l;(l?gl:ga).scrollLeft=0}
+tl.addEventListener('click',function(){show(true)});ta.addEventListener('click',function(){show(false)});
+function mv(k){var g=gl.hidden?ga:gl;g.scrollBy({left:k*254,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+d.getElementById('gp').addEventListener('click',function(){mv(-2)});d.getElementById('gn').addEventListener('click',function(){mv(2)});
+})();
+</script>
+</body>
+</html>
